@@ -1,0 +1,699 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Project &amp; Program Manager Portfolio — Thunchanok Chungpaibulpatana. Cross-border program delivery, budget governance, and operational execution.">
+<meta property="og:title" content="Thunchanok — Project Portfolio">
+<meta property="og:description" content="Project and Program Manager Portfolio">
+<meta property="og:type" content="website">
+<title>Thunchanok — Project Portfolio</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+:root {
+  --bg: #F5F3ED; --white: #FFFFFF; --dark: #1F2A44; --red: #C9A96A;
+  --red-light: #F7F2E8; --mid: #555; --light: #999; --border: #DDD8CE; --tag-bg: #EDE9E0;
+}
+html { scroll-behavior: smooth; }
+body { font-family: 'DM Sans', sans-serif; background: var(--bg); color: #1C1C1C; min-height: 100vh; }
+
+nav {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+  background: rgba(245,243,239,0.92); backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--border); padding: 0 48px;
+  height: 56px; display: flex; align-items: center; justify-content: space-between;
+}
+.nav-name { font-family: 'Cormorant Garamond', serif; font-size: 18px; font-weight: 600; color: var(--dark); cursor: pointer; }
+.nav-links { display: flex; gap: 32px; }
+.nav-links a { font-size: 13px; color: var(--light); text-decoration: none; font-weight: 400; transition: color 0.2s; cursor: pointer; }
+.nav-links a:hover { color: var(--red); }
+
+.hero { padding: 140px 48px 80px; max-width: 1100px; margin: 0 auto; display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: center; }
+.hero-label { font-size: 11px; font-weight: 500; color: var(--red); letter-spacing: 0.15em; text-transform: uppercase; margin-bottom: 20px; }
+.hero-title { font-family: 'Cormorant Garamond', serif; font-size: 58px; line-height: 1.05; font-weight: 600; color: var(--dark); margin-bottom: 24px; }
+.hero-title em { font-style: italic; color: var(--red); }
+.hero-desc { font-size: 15px; color: var(--mid); line-height: 1.75; margin-bottom: 36px; font-weight: 300; }
+.hero-cta { display: inline-flex; align-items: center; gap: 10px; background: var(--dark); color: white; padding: 12px 24px; border-radius: 4px; font-size: 13px; font-weight: 500; text-decoration: none; transition: background 0.2s; }
+.hero-cta:hover { background: var(--red); }
+.hero-stats { display: grid; grid-template-columns: 1fr 1fr; gap: 2px; }
+.stat-box { background: var(--white); border: 1px solid var(--border); padding: 28px 24px; }
+.stat-box:nth-child(2) { border-left: none; }
+.stat-box:nth-child(3) { border-top: none; }
+.stat-box:nth-child(4) { border-top: none; border-left: none; }
+.stat-num { font-family: 'Cormorant Garamond', serif; font-size: 42px; font-weight: 600; color: var(--dark); line-height: 1; margin-bottom: 6px; }
+.stat-num span { color: var(--red); }
+.stat-label { font-size: 12px; color: var(--light); }
+
+.section { max-width: 1100px; margin: 0 auto; padding: 80px 48px; background: #FFFFFF; }
+.section-header { display: flex; align-items: baseline; gap: 20px; margin-bottom: 48px; border-bottom: 2px solid #D4CFC7; padding-bottom: 20px; }
+.section-label { font-size: 11px; font-weight: 700; color: var(--red); letter-spacing: 0.15em; text-transform: uppercase; }
+.section-title { font-family: 'Cormorant Garamond', serif; font-size: 32px; font-weight: 600; color: #1C1C1C; }
+
+.cases-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 2px; }
+.case-card { background: var(--white); border: 1px solid var(--border); padding: 36px 32px; cursor: pointer; display: block; transition: box-shadow 0.2s, transform 0.2s; position: relative; overflow: hidden; border-radius: 0; }
+.case-card:nth-child(2) { border-left: none; }
+.case-card:nth-child(3) { border-top: none; }
+.case-card:nth-child(4) { border-top: none; border-left: none; }
+.case-card::after { content: ''; position: absolute; bottom: 0; left: 0; width: 0; height: 2px; background: var(--red); transition: width 0.3s ease; }
+.case-card:hover { box-shadow: 0 8px 32px rgba(0,0,0,0.08); transform: translateY(-4px); }
+.case-card:hover::after { width: 100%; }
+.case-num { font-size: 11px; font-weight: 500; color: var(--red); letter-spacing: 0.12em; text-transform: uppercase; margin-bottom: 16px; }
+.case-title { font-family: 'Cormorant Garamond', serif; font-size: 22px; font-weight: 600; color: var(--dark); line-height: 1.3; margin-bottom: 12px; }
+.case-meta { font-size: 13px; color: var(--light); margin-bottom: 20px; line-height: 1.6; }
+.case-tags { display: flex; flex-wrap: wrap; gap: 6px; }
+.tag { background: var(--tag-bg); border-radius: 3px; padding: 3px 10px; font-size: 11px; color: var(--mid); font-weight: 500; }
+.tag.red { background: var(--red-light); color: var(--red); }
+
+.case-detail { display: none; }
+.case-detail.active { display: block; animation: fadeUp 0.4s ease; }
+.case-hero { background: var(--dark); padding: 60px 48px; position: relative; overflow: hidden; }
+.case-hero::before { content: ''; position: absolute; inset: 0; background: repeating-linear-gradient(-45deg, transparent, transparent 60px, rgba(255,255,255,0.015) 60px, rgba(255,255,255,0.015) 120px); }
+.case-hero-inner { max-width: 1100px; margin: 0 auto; position: relative; }
+.case-hero-num { font-size: 11px; color: var(--red); font-weight: 500; letter-spacing: 0.15em; text-transform: uppercase; margin-bottom: 16px; }
+.case-hero-title { font-family: 'Cormorant Garamond', serif; font-size: 48px; font-weight: 600; color: white; line-height: 1.1; margin-bottom: 12px; }
+.case-hero-sub { font-size: 15px; color: rgba(255,255,255,0.5); font-weight: 300; }
+.case-body { max-width: 1100px; margin: 0 auto; padding: 60px 48px; display: grid; grid-template-columns: 1fr 320px; gap: 60px; }
+.case-main h3 { font-size: 11px; font-weight: 500; color: var(--red); letter-spacing: 0.12em; text-transform: uppercase; margin: 36px 0 14px; }
+.case-main h3:first-child { margin-top: 0; }
+.case-main p { font-size: 15px; color: var(--mid); line-height: 1.75; font-weight: 300; margin-bottom: 12px; }
+.case-main ul { list-style: none; }
+.case-main ul li { font-size: 15px; color: var(--mid); line-height: 1.65; padding: 5px 0 5px 20px; position: relative; font-weight: 300; }
+.case-main ul li::before { content: '—'; position: absolute; left: 0; color: var(--red); font-size: 12px; }
+.flow-steps { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; margin: 16px 0; }
+.flow-step { background: var(--white); border: 1px solid var(--border); border-radius: 4px; padding: 6px 12px; font-size: 12px; color: var(--dark); font-weight: 500; }
+.flow-arr { font-size: 12px; color: var(--light); }
+.props-box { background: var(--white); border: 1px solid var(--border); padding: 28px; margin-bottom: 16px; }
+.props-box h4 { font-size: 11px; font-weight: 500; color: var(--light); letter-spacing: 0.1em; text-transform: uppercase; margin-bottom: 18px; }
+.prop { margin-bottom: 14px; }
+.prop-key { font-size: 11px; color: var(--light); margin-bottom: 3px; font-weight: 500; }
+.prop-val { font-size: 14px; color: var(--dark); font-weight: 400; }
+.outcome-box { background: var(--red); padding: 28px; }
+.outcome-box h4 { font-size: 11px; font-weight: 500; color: rgba(255,255,255,0.6); letter-spacing: 0.1em; text-transform: uppercase; margin-bottom: 18px; }
+.outcome-item { display: flex; gap: 10px; align-items: flex-start; margin-bottom: 12px; }
+.outcome-icon { font-size: 14px; flex-shrink: 0; margin-top: 1px; }
+.outcome-text { font-size: 14px; color: white; font-weight: 400; line-height: 1.5; }
+.back-btn { display: inline-flex; align-items: center; gap: 8px; font-size: 13px; color: var(--light); background: none; border: none; cursor: pointer; padding: 16px 48px; font-family: 'DM Sans', sans-serif; transition: color 0.2s; }
+.back-btn:hover { color: var(--red); }
+
+.profile-strip { background: var(--dark); padding: 60px 48px; }
+.profile-inner { max-width: 1100px; margin: 0 auto; display: grid; grid-template-columns: 1fr 1fr 1fr 1fr; gap: 32px; }
+.profile-block h4 { font-size: 11px; font-weight: 500; color: var(--red); letter-spacing: 0.12em; text-transform: uppercase; margin-bottom: 16px; }
+.profile-block p, .profile-block li { font-size: 14px; color: rgba(255,255,255,0.6); line-height: 1.7; font-weight: 300; list-style: none; padding: 3px 0; }
+.lang-item { margin-bottom: 10px; }
+.lang-name { font-size: 15px; color: white; font-weight: 500; }
+.lang-score { font-size: 12px; color: rgba(255,255,255,0.4); }
+
+footer { text-align: center; padding: 40px 48px; border-top: 1px solid var(--border); font-size: 13px; color: var(--light); }
+footer a { color: var(--red); text-decoration: none; }
+
+@keyframes fadeUp { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+
+#view-index { animation: fadeUp 0.5s ease; }
+#view-case { display: none; }
+
+@media (max-width: 768px) {
+  nav { padding: 0 24px; }
+  .hero { grid-template-columns: 1fr; padding: 100px 24px 60px; gap: 40px; }
+  .hero-title { font-size: 38px; }
+  .cases-grid { grid-template-columns: 1fr; }
+  .case-card:nth-child(2), .case-card:nth-child(3), .case-card:nth-child(4) { border-left: 1px solid var(--border); border-top: none; }
+  .case-body { grid-template-columns: 1fr; padding: 40px 24px; }
+  .case-hero { padding: 40px 24px; }
+  .case-hero-title { font-size: 32px; }
+  .section { padding: 60px 24px; }
+  .profile-inner { grid-template-columns: 1fr; }
+  .profile-strip { padding: 40px 24px; }
+}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-name" onclick="goTo('top')">Thunchanok C.</div>
+  <div class="nav-links">
+    <a onclick="goTo('cases')">Case Studies</a>
+    <a onclick="goTo('profile')">Profile</a>
+    <a onclick="goTo('profile')">Contact</a>
+  </div>
+</nav>
+
+<div id="view-index">
+  <div class="hero">
+    <div>
+      <div class="hero-label">Project & Program Execution Portfolio</div>
+      <h1 class="hero-title">Thunchanok<br><em>Chungpaibulpatana</em></h1>
+      <p class="hero-desc">Project and Program Manager with 5+ years delivering cross-border initiatives across international environments.<br><br>Experienced in scope governance, budget ownership, and stakeholder alignment from planning through reporting.</p>
+      <a href="/cdn-cgi/l/email-protection#2155070215171a4249544f465143070217151a464c40484d070215171a424e4c" class="hero-cta">Get in touch →</a>
+    </div>
+    <div class="hero-stats">
+      <div class="stat-box"><div class="stat-num">5<span>+</span></div><div class="stat-label">Years Experience</div></div>
+      <div class="stat-box"><div class="stat-num">24<span>%</span></div><div class="stat-label">Budget Saved (THB 242,500)</div></div>
+      <div class="stat-box"><div class="stat-num">3</div><div class="stat-label">Languages (TH / EN / KO)</div></div>
+      <div class="stat-box"><div class="stat-num">150<span>+</span></div><div class="stat-label">Stakeholders Managed</div></div>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-header">
+      <span class="section-label">Focus</span>
+      <span class="section-title">What I Do</span>
+    </div>
+    <div style="display:grid; grid-template-columns: repeat(3,1fr); gap: 2px;">
+      <div style="background:var(--white);border:1px solid var(--border);padding:28px 24px;">
+        <div style="font-size:11px;color:var(--red);font-weight:500;letter-spacing:0.1em;text-transform:uppercase;margin-bottom:10px;">01</div>
+        <div style="font-family:'Cormorant Garamond',serif;font-size:18px;font-weight:600;margin-bottom:8px;">Program &amp; Project Execution</div>
+        <div style="font-size:13px;color:var(--light);line-height:1.6;">End-to-end delivery of multi-stakeholder programs across international environments.</div>
+      </div>
+      <div style="background:var(--white);border:1px solid var(--border);border-left:none;padding:28px 24px;">
+        <div style="font-size:11px;color:var(--red);font-weight:500;letter-spacing:0.1em;text-transform:uppercase;margin-bottom:10px;">02</div>
+        <div style="font-family:'Cormorant Garamond',serif;font-size:18px;font-weight:600;margin-bottom:8px;">Budget Ownership &amp; Cost Control</div>
+        <div style="font-size:13px;color:var(--light);line-height:1.6;">Full budget lifecycle management with disciplined scope and vendor control.</div>
+      </div>
+      <div style="background:var(--white);border:1px solid var(--border);border-left:none;padding:28px 24px;">
+        <div style="font-size:11px;color:var(--red);font-weight:500;letter-spacing:0.1em;text-transform:uppercase;margin-bottom:10px;">03</div>
+        <div style="font-family:'Cormorant Garamond',serif;font-size:18px;font-weight:600;margin-bottom:8px;">Cross-border Stakeholder Coordination</div>
+        <div style="font-size:13px;color:var(--light);line-height:1.6;">Alignment between HQ and local operators across languages and organizational structures.</div>
+      </div>
+      <div style="background:var(--white);border:1px solid var(--border);border-top:none;padding:28px 24px;">
+        <div style="font-size:11px;color:var(--red);font-weight:500;letter-spacing:0.1em;text-transform:uppercase;margin-bottom:10px;">04</div>
+        <div style="font-family:'Cormorant Garamond',serif;font-size:18px;font-weight:600;margin-bottom:8px;">Operational Workflow Design</div>
+        <div style="font-size:13px;color:var(--light);line-height:1.6;">Structuring SOPs, milestones, and reporting frameworks for execution clarity.</div>
+      </div>
+      <div style="background:var(--white);border:1px solid var(--border);border-top:none;border-left:none;padding:28px 24px;">
+        <div style="font-size:11px;color:var(--red);font-weight:500;letter-spacing:0.1em;text-transform:uppercase;margin-bottom:10px;">05</div>
+        <div style="font-family:'Cormorant Garamond',serif;font-size:18px;font-weight:600;margin-bottom:8px;">Process Improvement &amp; Automation</div>
+        <div style="font-size:13px;color:var(--light);line-height:1.6;">Identifying manual bottlenecks and designing automated workflows within existing tools.</div>
+      </div>
+      <div style="background:var(--bg);border:1px solid var(--border);border-top:none;border-left:none;padding:28px 24px;"></div>
+    </div>
+  </div>
+
+  <div style="background:var(--dark);padding:60px 48px;">
+    <div style="max-width:1100px;margin:0 auto;display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:start;">
+      <div>
+        <div style="font-size:11px;font-weight:700;color:var(--red);letter-spacing:0.15em;text-transform:uppercase;margin-bottom:16px;">Working Style</div>
+        <div style="font-family:'Cormorant Garamond',serif;font-size:36px;font-weight:600;color:white;line-height:1.15;margin-bottom:20px;">I approach projects with a structured execution mindset.</div>
+        <div style="font-size:15px;color:rgba(255,255,255,0.45);font-weight:300;line-height:1.7;">My process focuses on clarity, accountability, and delivery — from the first scope discussion through final reporting.</div>
+      </div>
+      <div style="padding-top:8px;">
+        <div style="font-size:11px;font-weight:500;color:rgba(255,255,255,0.3);letter-spacing:0.1em;text-transform:uppercase;margin-bottom:20px;">My process focuses on</div>
+        <div style="display:flex;flex-direction:column;gap:0;">
+          <div style="display:flex;align-items:center;gap:16px;padding:16px 0;border-bottom:1px solid rgba(255,255,255,0.08);">
+            <div style="width:6px;height:6px;background:var(--red);border-radius:50%;flex-shrink:0;"></div>
+            <div style="font-size:15px;color:rgba(255,255,255,0.75);font-weight:300;">Defining clear scope and deliverables</div>
+          </div>
+          <div style="display:flex;align-items:center;gap:16px;padding:16px 0;border-bottom:1px solid rgba(255,255,255,0.08);">
+            <div style="width:6px;height:6px;background:var(--red);border-radius:50%;flex-shrink:0;"></div>
+            <div style="font-size:15px;color:rgba(255,255,255,0.75);font-weight:300;">Maintaining milestone visibility</div>
+          </div>
+          <div style="display:flex;align-items:center;gap:16px;padding:16px 0;border-bottom:1px solid rgba(255,255,255,0.08);">
+            <div style="width:6px;height:6px;background:var(--red);border-radius:50%;flex-shrink:0;"></div>
+            <div style="font-size:15px;color:rgba(255,255,255,0.75);font-weight:300;">Managing budget accountability</div>
+          </div>
+          <div style="display:flex;align-items:center;gap:16px;padding:16px 0;border-bottom:1px solid rgba(255,255,255,0.08);">
+            <div style="width:6px;height:6px;background:var(--red);border-radius:50%;flex-shrink:0;"></div>
+            <div style="font-size:15px;color:rgba(255,255,255,0.75);font-weight:300;">Coordinating stakeholders across organizations</div>
+          </div>
+          <div style="display:flex;align-items:center;gap:16px;padding:16px 0;">
+            <div style="width:6px;height:6px;background:var(--red);border-radius:50%;flex-shrink:0;"></div>
+            <div style="font-size:15px;color:rgba(255,255,255,0.75);font-weight:300;">Ensuring smooth operational delivery</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="section" id="cases">
+    <div class="section-header">
+      <span class="section-label">Work</span>
+      <span class="section-title">Case Studies</span>
+    </div>
+    <div class="cases-grid">
+      <div class="case-card" onclick="showCase(1)">
+        <div class="case-num">Case 01</div>
+        <div class="case-title">International FAM Tour</div>
+        <div class="case-meta">4-Day Cross-Border Program · 14 Travel Agencies · 9 Cities</div>
+        <div class="case-tags"><span class="tag red">THB 1M Budget</span><span class="tag">Budget Owner</span><span class="tag">Cross-border</span></div>
+      </div>
+      <div class="case-card" onclick="showCase(2)">
+        <div class="case-num">Case 02</div>
+        <div class="case-title">Regional Stakeholder Engagement Program</div>
+        <div class="case-meta">Cross-Border Engagement · 38 Senior Representatives · THB 337K</div>
+        <div class="case-tags"><span class="tag red">THB 337K Budget</span><span class="tag">B2B</span><span class="tag">Execution Lead</span></div>
+      </div>
+      <div class="case-card" onclick="showCase(3)">
+        <div class="case-num">Case 03</div>
+        <div class="case-title">Public Industry Workshop</div>
+        <div class="case-meta">100+ Participants · 2 Sessions · 3 External Speakers</div>
+        <div class="case-tags"><span class="tag">Program Design</span><span class="tag">100+ Participants</span><span class="tag">Timeline Governance</span></div>
+      </div>
+      <div class="case-card" onclick="showCase(4)">
+        <div class="case-num">Case 04</div>
+        <div class="case-title">Payment Request Workflow Automation</div>
+        <div class="case-meta">Internal Process Automation &middot; Google Apps Script &middot; Prototype</div>
+        <div class="case-tags"><span class="tag red">Automation</span><span class="tag">Google Apps Script</span><span class="tag">Process Design</span></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="profile-strip" id="profile">
+    <div class="profile-inner">
+      <div class="profile-block">
+        <h4>Languages</h4>
+        <div class="lang-item"><div class="lang-name">Thai</div><div class="lang-score">Native</div></div>
+        <div class="lang-item"><div class="lang-name">English</div><div class="lang-score">Professional · TOEIC 910</div></div>
+        <div class="lang-item"><div class="lang-name">Korean</div><div class="lang-score">Full Professional · TOPIK Level 6</div></div>
+      </div>
+      <div class="profile-block">
+        <h4>Core Competencies</h4>
+        <ul>
+          <li>Scope & Milestone Governance</li>
+          <li>Full Budget Lifecycle Management</li>
+          <li>Partner & Stakeholder Alignment</li>
+          <li>Cross-border Program Delivery</li>
+          <li>Structured Reporting & Documentation</li>
+          <li>Risk Identification & Mitigation</li>
+        </ul>
+      </div>
+      <div class="profile-block">
+        <h4>Education & Certifications</h4>
+        <p>B.Arch. · Korea University<br>College of Engineering · 2020<br>Degree completed in Korean</p><br>
+        <ul>
+          <li>Agile PM & Scrum — FutureSkill</li>
+          <li>Business Analytics — FutureSkill</li>
+          <li>UX/UI Design — Unlock Skill</li>
+        </ul>
+      </div>
+      <div class="profile-block">
+        <h4>Tools</h4>
+        <ul>
+          <li>Google Workspace</li>
+          <li>Google Apps Script</li>
+          <li>Microsoft Office</li>
+          <li>Canva</li>
+          <li>Notion</li>
+          <li>Generative AI Tools</li>
+          <li>Project Timeline Tracking</li>
+          <li>Run-of-Show Planning</li>
+          <li>Budget Monitoring</li>
+          <li>Vendor & Procurement</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <footer>
+    <p>Thunchanok Chungpaibulpatana · <a href="/cdn-cgi/l/email-protection#ccb8eaeff8faf7afa4b9a2abbcaeeaeffaf8f7aba1ada5a0eaeff8faf7afa3a1">t&#46;chungpb&#64;gmail&#46;com</a> · 66-65-989-3422 · Bangkok, Thailand</p>
+  </footer>
+</div>
+
+<div id="view-case">
+  <div class="case-detail" id="case-1">
+    <button class="back-btn" onclick="showIndex()">&#8592; Back to Portfolio</button>
+    <div class="case-hero"><div class="case-hero-inner">
+      <div class="case-hero-num">Case 01</div>
+      <div class="case-hero-title">FAM Tour Program</div>
+      <div class="case-hero-sub">Annual Cross-Border Market Activation &middot; 2025 Execution &amp; 2026 Planning</div>
+    </div></div>
+    <div class="case-body">
+      <div class="case-main">
+
+        <h3>Program Overview</h3>
+        <p>The FAM Tour is an annual program designed to deepen engagement with Thai travel agencies and increase their capacity to actively sell Gyeonggi as a destination. Each cycle runs as a full project — from demand research through execution and post-program reporting — with the previous year's learnings directly shaping the next cycle's design.</p>
+
+        <!-- 2025 SECTION -->
+        <div style="margin:32px 0 0;padding:20px 24px;border-left:3px solid var(--red);background:var(--red-light);">
+          <div style="font-size:11px;font-weight:700;color:var(--red);letter-spacing:0.12em;text-transform:uppercase;margin-bottom:4px;">2025 &middot; Completed</div>
+          <div style="font-family:'Cormorant Garamond',serif;font-size:20px;font-weight:600;color:var(--dark);">Execution &amp; Delivery</div>
+        </div>
+
+        <h3>Context</h3>
+        <p>HQ approved a THB 1M budget to run a structured market activation program across southern Gyeonggi, targeting Thai outbound travel agencies with high conversion potential.</p>
+
+        <h3>Key Decisions</h3>
+        <ul>
+          <li>Structured itinerary across 9 cities and 14 destinations to maximize exposure within 4 days</li>
+          <li>Established milestone checkpoints pre-tour, during execution, and at closeout to maintain delivery visibility</li>
+          <li>Implemented a real-time cost-tracking framework to maintain discipline against approved budget</li>
+          <li>Directed land operator tightly against defined scope — resisting scope creep to protect cost control</li>
+        </ul>
+
+        <h3>Execution</h3>
+        <ul>
+          <li>Designed and delivered 4-day cross-border program for 14 travel agencies across southern Gyeonggi</li>
+          <li>Managed all vendor coordination, on-site operations, and real-time schedule adjustments</li>
+          <li>Tracked spend against budget throughout — identifying savings opportunities without compromising quality</li>
+          <li>Prepared structured post-program report with outcome analysis and recommendations for HQ</li>
+        </ul>
+
+        <!-- 2026 SECTION -->
+        <div style="margin:32px 0 0;padding:20px 24px;border-left:3px solid var(--dark);background:#F0EDE6;">
+          <div style="font-size:11px;font-weight:700;color:var(--dark);letter-spacing:0.12em;text-transform:uppercase;margin-bottom:4px;">2026 &middot; In Progress</div>
+          <div style="font-family:'Cormorant Garamond',serif;font-size:20px;font-weight:600;color:var(--dark);">Research &amp; Strategic Planning</div>
+        </div>
+
+        <h3>Demand Survey</h3>
+        <p>Rather than repeating the same program format, the 2026 cycle started with a structured demand survey to ensure program design was grounded in current market needs. The survey targeted 585 Thai outbound travel agencies drawn from our own partner database and KTO/TITF collaboration data.</p>
+        <div class="flow-steps">
+          <div class="flow-step">DB Segmentation</div><div class="flow-arr">&#8594;</div>
+          <div class="flow-step">Google Form Design</div><div class="flow-arr">&#8594;</div>
+          <div class="flow-step">Newsletter + Email Distribution</div><div class="flow-arr">&#8594;</div>
+          <div class="flow-step">Response Analysis</div><div class="flow-arr">&#8594;</div>
+          <div class="flow-step">Strategic Recommendation</div>
+        </div>
+        <p>The survey returned <strong>77 responses (13% rate)</strong> with 89.6% expressing firm intent to participate. Key findings that shaped the 2026 program design:</p>
+        <ul>
+          <li><strong>Natural &amp; scenic attractions ranked #1</strong> (42.1%) — driving emphasis on Gyeonggi's seasonal landscapes and secondary cities</li>
+          <li><strong>Hands-on local experience ranked #2</strong> (32.9%) — supporting inclusion of cooking, crafts, and cultural workshops</li>
+          <li><strong>October preferred</strong> by 37 agencies, followed by May (35) and Sep/Nov (34 each) — informing 2-cycle scheduling recommendation</li>
+          <li><strong>54% tourism-focused / 53% tourism+MICE hybrid</strong> — leading to the decision to design 2 differentiated program tracks</li>
+          <li><strong>41% of respondents had no prior Korea DMC relationship</strong> — confirming high new business development potential</li>
+          <li><strong>82% had 8+ years industry experience</strong> — confirming these are serious, capable partners worth investing in</li>
+        </ul>
+
+        <h3>Strategic Output</h3>
+        <ul>
+          <li>Recommended running <strong>2 FAM Tour tracks</strong> in 2026: one MICE-focused (May/Sep), one General Tourism (Oct/Nov)</li>
+          <li>Prioritized <strong>secondary city routes</strong> over Seoul to differentiate from competitor programs and serve repeat visitors</li>
+          <li>Proposed <strong>hands-on experience content</strong> as core differentiator based on demand data</li>
+          <li>Currently building 2026 itinerary structure in Google Sheets, aligned to survey-derived preferences</li>
+        </ul>
+
+      </div>
+      <div class="case-sidebar">
+        <div class="props-box">
+          <h4>2025 &mdash; Execution</h4>
+          <div class="prop"><div class="prop-key">Role</div><div class="prop-val">Program Architect &amp; Budget Owner</div></div>
+          <div class="prop"><div class="prop-key">Duration</div><div class="prop-val">4 Days</div></div>
+          <div class="prop"><div class="prop-key">Participants</div><div class="prop-val">14 Travel Agencies</div></div>
+          <div class="prop"><div class="prop-key">Coverage</div><div class="prop-val">9 Cities &middot; 14 Sites &middot; 6 Restaurants</div></div>
+          <div class="prop"><div class="prop-key">Budget</div><div class="prop-val">THB 1,000,000 approved</div></div>
+          <div class="prop"><div class="prop-key">Actual Spend</div><div class="prop-val">THB 757,500</div></div>
+        </div>
+        <div class="outcome-box">
+          <h4>2025 Outcomes</h4>
+          <div class="outcome-item"><div class="outcome-icon">&#128176;</div><div class="outcome-text">24.25% under budget &mdash; THB 242,500 saved</div></div>
+          <div class="outcome-item"><div class="outcome-icon">&#11088;</div><div class="outcome-text">4.5+ satisfaction score from participants</div></div>
+          <div class="outcome-item"><div class="outcome-icon">&#129309;</div><div class="outcome-text">2 in 3 agencies incorporated Gyeonggi into active sales packages</div></div>
+        </div>
+        <div class="props-box" style="margin-top:2px;">
+          <h4>2026 &mdash; Survey Data</h4>
+          <div class="prop"><div class="prop-key">Target DB</div><div class="prop-val">585 Thai Travel Agencies</div></div>
+          <div class="prop"><div class="prop-key">Responses</div><div class="prop-val">77 Agencies (13% rate)</div></div>
+          <div class="prop"><div class="prop-key">Participation Intent</div><div class="prop-val">89.6% "Yes, Definitely"</div></div>
+          <div class="prop"><div class="prop-key">Top Demand</div><div class="prop-val">Nature &amp; Scenery (42.1%)</div></div>
+          <div class="prop"><div class="prop-key">Peak Month</div><div class="prop-val">October (37 agencies)</div></div>
+          <div class="prop"><div class="prop-key">New Partner Opp.</div><div class="prop-val">41% had no prior Korea DMC contact</div></div>
+          <div class="prop"><div class="prop-key">Status</div><div class="prop-val">Planning phase &mdash; in progress</div></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- BUDGET EXECUTION SUMMARY -->
+    <div style="background:var(--bg);border-top:1px solid var(--border);padding:48px 48px 60px;">
+      <div style="max-width:1100px;margin:0 auto;">
+        <div style="font-size:11px;font-weight:700;color:var(--red);letter-spacing:0.15em;text-transform:uppercase;margin-bottom:8px;">Budget Execution</div>
+        <div style="font-family:'Cormorant Garamond',serif;font-size:26px;font-weight:600;color:var(--dark);margin-bottom:32px;">2025 Spend Analysis</div>
+
+        <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:2px;margin-bottom:40px;">
+          <div style="background:var(--dark);padding:24px 20px;">
+            <div style="font-size:10px;font-weight:700;color:var(--red);letter-spacing:0.12em;text-transform:uppercase;margin-bottom:8px;">Approved Budget</div>
+            <div style="font-family:'Cormorant Garamond',serif;font-size:32px;font-weight:600;color:white;line-height:1;">1,000,000</div>
+            <div style="font-size:11px;color:rgba(255,255,255,0.4);margin-top:4px;">THB</div>
+          </div>
+          <div style="background:var(--dark);padding:24px 20px;border-left:1px solid rgba(255,255,255,0.06);">
+            <div style="font-size:10px;font-weight:700;color:var(--red);letter-spacing:0.12em;text-transform:uppercase;margin-bottom:8px;">Actual Spend</div>
+            <div style="font-family:'Cormorant Garamond',serif;font-size:32px;font-weight:600;color:white;line-height:1;">757,500</div>
+            <div style="font-size:11px;color:rgba(255,255,255,0.4);margin-top:4px;">THB</div>
+          </div>
+          <div style="background:var(--dark);padding:24px 20px;border-left:1px solid rgba(255,255,255,0.06);">
+            <div style="font-size:10px;font-weight:700;color:var(--red);letter-spacing:0.12em;text-transform:uppercase;margin-bottom:8px;">Cost Savings</div>
+            <div style="font-family:'Cormorant Garamond',serif;font-size:32px;font-weight:600;color:#6FCF97;line-height:1;">242,500</div>
+            <div style="font-size:11px;color:rgba(255,255,255,0.4);margin-top:4px;">THB saved</div>
+          </div>
+          <div style="background:var(--dark);padding:24px 20px;border-left:1px solid rgba(255,255,255,0.06);">
+            <div style="font-size:10px;font-weight:700;color:var(--red);letter-spacing:0.12em;text-transform:uppercase;margin-bottom:8px;">Savings Rate</div>
+            <div style="font-family:'Cormorant Garamond',serif;font-size:32px;font-weight:600;color:#6FCF97;line-height:1;">24.25<span style="font-size:20px;">%</span></div>
+            <div style="font-size:11px;color:rgba(255,255,255,0.4);margin-top:4px;">under budget</div>
+          </div>
+        </div>
+
+        <div style="font-size:11px;font-weight:700;color:var(--dark);letter-spacing:0.12em;text-transform:uppercase;margin-bottom:20px;padding-bottom:10px;border-bottom:1px solid var(--border);">Spend by Category (THB &middot; Actual vs Planned)</div>
+        <div style="display:flex;flex-direction:column;gap:12px;">
+
+          <div style="display:grid;grid-template-columns:180px 1fr 140px;gap:16px;align-items:center;">
+            <div style="font-size:12px;color:#555;font-weight:500;">Accommodation</div>
+            <div style="position:relative;height:20px;background:#EDE9E0;border-radius:2px;">
+              <div style="position:absolute;top:0;left:0;height:100%;width:65%;background:#1F2A44;border-radius:2px;opacity:0.85;"></div>
+            </div>
+            <div style="font-size:12px;color:var(--dark);font-weight:600;text-align:right;">325,732 <span style="font-size:10px;color:#aaa;">/ 180,000</span></div>
+          </div>
+          <div style="display:grid;grid-template-columns:180px 1fr 140px;gap:16px;align-items:center;">
+            <div style="font-size:12px;color:#555;font-weight:500;">Transportation</div>
+            <div style="position:relative;height:20px;background:#EDE9E0;border-radius:2px;">
+              <div style="position:absolute;top:0;left:0;height:100%;width:44%;background:#1F2A44;border-radius:2px;opacity:0.85;"></div>
+            </div>
+            <div style="font-size:12px;color:var(--dark);font-weight:600;text-align:right;">109,298 <span style="font-size:10px;color:#aaa;">/ 250,000</span></div>
+          </div>
+          <div style="display:grid;grid-template-columns:180px 1fr 140px;gap:16px;align-items:center;">
+            <div style="font-size:12px;color:#555;font-weight:500;">Meals &amp; F&amp;B</div>
+            <div style="position:relative;height:20px;background:#EDE9E0;border-radius:2px;">
+              <div style="position:absolute;top:0;left:0;height:100%;width:51%;background:#1F2A44;border-radius:2px;opacity:0.85;"></div>
+            </div>
+            <div style="font-size:12px;color:var(--dark);font-weight:600;text-align:right;">128,406 <span style="font-size:10px;color:#aaa;">/ 120,000</span></div>
+          </div>
+          <div style="display:grid;grid-template-columns:180px 1fr 140px;gap:16px;align-items:center;">
+            <div style="font-size:12px;color:#555;font-weight:500;">Entrance Fees</div>
+            <div style="position:relative;height:20px;background:#EDE9E0;border-radius:2px;">
+              <div style="position:absolute;top:0;left:0;height:100%;width:22%;background:#1F2A44;border-radius:2px;opacity:0.85;"></div>
+            </div>
+            <div style="font-size:12px;color:var(--dark);font-weight:600;text-align:right;">55,669 <span style="font-size:10px;color:#aaa;">/ 150,000</span></div>
+          </div>
+          <div style="display:grid;grid-template-columns:180px 1fr 140px;gap:16px;align-items:center;">
+            <div style="font-size:12px;color:#555;font-weight:500;">Guide &amp; Driver</div>
+            <div style="position:relative;height:20px;background:#EDE9E0;border-radius:2px;">
+              <div style="position:absolute;top:0;left:0;height:100%;width:22%;background:#1F2A44;border-radius:2px;opacity:0.85;"></div>
+            </div>
+            <div style="font-size:12px;color:var(--dark);font-weight:600;text-align:right;">54,420 <span style="font-size:10px;color:#aaa;">/ 85,000</span></div>
+          </div>
+          <div style="display:grid;grid-template-columns:180px 1fr 140px;gap:16px;align-items:center;">
+            <div style="font-size:12px;color:#555;font-weight:500;">Souvenir &amp; Materials</div>
+            <div style="position:relative;height:20px;background:#EDE9E0;border-radius:2px;">
+              <div style="position:absolute;top:0;left:0;height:100%;width:19%;background:#1F2A44;border-radius:2px;opacity:0.85;"></div>
+            </div>
+            <div style="font-size:12px;color:var(--dark);font-weight:600;text-align:right;">46,714 <span style="font-size:10px;color:#aaa;">/ 65,000</span></div>
+          </div>
+          <div style="display:grid;grid-template-columns:180px 1fr 140px;gap:16px;align-items:center;">
+            <div style="font-size:12px;color:#555;font-weight:500;">Other</div>
+            <div style="position:relative;height:20px;background:#EDE9E0;border-radius:2px;">
+              <div style="position:absolute;top:0;left:0;height:100%;width:10%;background:#1F2A44;border-radius:2px;opacity:0.85;"></div>
+            </div>
+            <div style="font-size:12px;color:var(--dark);font-weight:600;text-align:right;">25,011 <span style="font-size:10px;color:#aaa;">/ 35,000</span></div>
+          </div>
+          <div style="display:grid;grid-template-columns:180px 1fr 140px;gap:16px;align-items:center;">
+            <div style="font-size:12px;color:#6FCF97;font-weight:600;">Contingency (unused)</div>
+            <div style="position:relative;height:20px;background:#D8F3DC;border-radius:2px;">
+              <div style="position:absolute;top:50%;left:12px;transform:translateY(-50%);font-size:10px;color:#2D6A4F;font-weight:600;">Fully retained</div>
+            </div>
+            <div style="font-size:12px;color:#6FCF97;font-weight:600;text-align:right;">0 <span style="font-size:10px;color:#aaa;">/ 60,000</span></div>
+          </div>
+
+        </div>
+        <div style="display:flex;align-items:center;gap:24px;margin-top:24px;padding-top:16px;border-top:1px solid var(--border);flex-wrap:wrap;">
+          <div style="display:flex;align-items:center;gap:8px;">
+            <div style="width:20px;height:10px;background:#1F2A44;border-radius:2px;opacity:0.85;"></div>
+            <span style="font-size:11px;color:#999;">Actual spend</span>
+          </div>
+          <div style="display:flex;align-items:center;gap:8px;">
+            <div style="width:20px;height:10px;background:#EDE9E0;border-radius:2px;"></div>
+            <span style="font-size:11px;color:#999;">Planned budget</span>
+          </div>
+          <div style="margin-left:auto;font-size:10px;color:#bbb;font-style:italic;">FX: 38.22 THB / 1,000 KRW &middot; Source: Holiday Clip Co., Ltd. Receipt List &middot; Nov 2025</div>
+        </div>
+      </div>
+    </div>
+    <!-- END BUDGET EXECUTION SUMMARY -->
+
+  </div>
+
+  <div class="case-detail" id="case-2">
+    <button class="back-btn" onclick="showIndex()">← Back to Portfolio</button>
+    <div class="case-hero"><div class="case-hero-inner">
+      <div class="case-hero-num">Case 02</div>
+      <div class="case-hero-title">Regional Stakeholder Engagement Program</div>
+      <div class="case-hero-sub">Cross-Border Stakeholder Engagement Program</div>
+    </div></div>
+    <div class="case-body">
+      <div class="case-main">
+        <h3>Context</h3>
+        <p>The organization needed to host senior industry representatives but lacked a dedicated event delivery structure.</p>
+        <h3>Problem</h3>
+        <p>Without a clear execution owner, vendor coordination, agenda control, and organizational representation risked fragmentation.</p>
+        <h3>Key Decisions</h3>
+        <ul>
+          <li>Centralized vendor communication to reduce coordination friction</li>
+          <li>Structured event timeline to ensure program flow remained on schedule</li>
+          <li>Integrated presentation and MC roles to maintain program continuity</li>
+        </ul>
+        <h3>Execution</h3>
+        <ul>
+          <li>Coordinated logistics across vendors and partners</li>
+          <li>Delivered official presentation to 38 senior industry representatives</li>
+          <li>Facilitated closing session and Q&amp;A management</li>
+          <li>Maintained schedule integrity across the full event timeline</li>
+        </ul>
+      </div>
+      <div class="case-sidebar">
+        <div class="props-box">
+          <h4>Project Details</h4>
+          <div class="prop"><div class="prop-key">Role</div><div class="prop-val">Execution Support Lead & Organizational Presenter</div></div>
+          <div class="prop"><div class="prop-key">Type</div><div class="prop-val">B2B Stakeholder Engagement</div></div>
+          <div class="prop"><div class="prop-key">Participants</div><div class="prop-val">38 Senior Industry Representatives</div></div>
+          <div class="prop"><div class="prop-key">Budget</div><div class="prop-val">THB 337,000</div></div>
+        </div>
+        <div class="outcome-box">
+          <h4>Outcome</h4>
+          <div class="outcome-item"><div class="outcome-icon">👥</div><div class="outcome-text">38 senior representatives attended with high satisfaction</div></div>
+          <div class="outcome-item"><div class="outcome-icon">🤝</div><div class="outcome-text">Secured new contacts from key industry organizations including TAT, TCEB, and TTAA</div></div>
+          <div class="outcome-item"><div class="outcome-icon">⭐</div><div class="outcome-text">Created experiential touchpoint that strengthened participant connection to Korean tourism brand</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="case-detail" id="case-3">
+    <button class="back-btn" onclick="showIndex()">← Back to Portfolio</button>
+    <div class="case-hero"><div class="case-hero-inner">
+      <div class="case-hero-num">Case 03</div>
+      <div class="case-hero-title">Public Industry Workshop</div>
+      <div class="case-hero-sub">100+ Participants · Public Knowledge Program</div>
+    </div></div>
+    <div class="case-body">
+      <div class="case-main">
+        <h3>Context</h3>
+        <p>The organization aimed to expand industry knowledge sharing but lacked a structured format for public workshops.</p>
+        <h3>Problem</h3>
+        <p>Managing multiple speakers and over 100 participants without a defined program structure risked schedule disruption and inconsistent delivery.</p>
+        <h3>Key Decisions</h3>
+        <ul>
+          <li>Implemented a run-of-show framework with milestone checkpoints</li>
+          <li>Conducted pre-alignment sessions with speakers to reduce day-of uncertainty</li>
+          <li>Structured the workshop into two sessions for content pacing</li>
+        </ul>
+        <h3>Execution</h3>
+        <ul>
+          <li>Designed and executed a 100+ participant public workshop</li>
+          <li>Coordinated 3 external speakers and session logistics</li>
+          <li>Managed participant communications and event-day operations</li>
+          <li>Monitored timeline adherence and made real-time adjustments</li>
+        </ul>
+      </div>
+      <div class="case-sidebar">
+        <div class="props-box">
+          <h4>Project Details</h4>
+          <div class="prop"><div class="prop-key">Role</div><div class="prop-val">Program Design & Execution Lead</div></div>
+          <div class="prop"><div class="prop-key">Type</div><div class="prop-val">Public Knowledge Workshop</div></div>
+          <div class="prop"><div class="prop-key">Duration</div><div class="prop-val">3–4 Hours</div></div>
+          <div class="prop"><div class="prop-key">Format</div><div class="prop-val">2 Sessions</div></div>
+          <div class="prop"><div class="prop-key">Speakers</div><div class="prop-val">3 External Speakers</div></div>
+          <div class="prop"><div class="prop-key">Participants</div><div class="prop-val">100+</div></div>
+        </div>
+        <div class="outcome-box">
+          <h4>Outcome</h4>
+          <div class="outcome-item"><div class="outcome-icon">📋</div><div class="outcome-text">200+ registrations received</div></div>
+          <div class="outcome-item"><div class="outcome-icon">👥</div><div class="outcome-text">93 attendees participated on-site</div></div>
+          <div class="outcome-item"><div class="outcome-icon">🤝</div><div class="outcome-text">Expanded public awareness of Korean tourism destinations among target audience</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="case-detail" id="case-4">
+    <button class="back-btn" onclick="showIndex()">&#8592; Back to Portfolio</button>
+    <div class="case-hero"><div class="case-hero-inner">
+      <div class="case-hero-num">Case 04</div>
+      <div class="case-hero-title">Payment Request Workflow Automation</div>
+      <div class="case-hero-sub">Internal Process Automation Prototype &middot; Google Apps Script</div>
+    </div></div>
+    <div class="case-body">
+      <div class="case-main">
+        <h3>Context</h3>
+        <p>Internal payment requests relied on manual documentation and email approvals, creating recurring administrative overhead.</p>
+        <h3>Problem</h3>
+        <p>The team lacked a standardized system to generate consistent payment documentation efficiently.</p>
+        <h3>Key Decisions</h3>
+        <ul>
+          <li>Leveraged existing Google Workspace tools instead of introducing new software</li>
+          <li>Designed an event-driven automation pipeline using Apps Script triggers</li>
+          <li>Built the system to integrate directly with current document templates</li>
+        </ul>
+        <h3>System Architecture</h3>
+        <div class="flow-steps">
+          <div class="flow-step">Google Form</div><div class="flow-arr">&#8594;</div>
+          <div class="flow-step">Google Sheets</div><div class="flow-arr">&#8594;</div>
+          <div class="flow-step">Apps Script Trigger</div><div class="flow-arr">&#8594;</div>
+          <div class="flow-step">Docs Template</div><div class="flow-arr">&#8594;</div>
+          <div class="flow-step">PDF Export</div>
+        </div>
+        <h3>Execution</h3>
+        <ul>
+          <li>Designed internal payment request workflow structure from scratch</li>
+          <li>Built automation using Google Apps Script to eliminate manual document formatting</li>
+          <li>Integrated Google Form submission with Google Sheets for data processing</li>
+          <li>Automated document generation using Google Docs templates</li>
+          <li>Generated PDF-ready documents for approval flow</li>
+        </ul>
+        <p style="margin-top:16px;font-size:13px;color:var(--light);font-style:italic;">Note: Prototype completed successfully. Not deployed in production as the organization later adopted a centralized HQ system.</p>
+      </div>
+      <div class="case-sidebar">
+        <div class="props-box">
+          <h4>Project Details</h4>
+          <div class="prop"><div class="prop-key">Role</div><div class="prop-val">Workflow Designer &amp; Prototype Developer</div></div>
+          <div class="prop"><div class="prop-key">Type</div><div class="prop-val">Internal Process Automation</div></div>
+          <div class="prop"><div class="prop-key">Tools</div><div class="prop-val">Google Apps Script &middot; Google Forms &middot; Sheets &middot; Docs</div></div>
+          <div class="prop"><div class="prop-key">Status</div><div class="prop-val">Prototype &mdash; Successfully Completed</div></div>
+        </div>
+        <div class="outcome-box">
+          <h4>Outcome</h4>
+          <div class="outcome-item"><div class="outcome-icon">✅</div><div class="outcome-text">Demonstrated feasibility of automating internal payment documentation</div></div>
+          <div class="outcome-item"><div class="outcome-icon">⚡</div><div class="outcome-text">Reduced manual document preparation during testing</div></div>
+          <div class="outcome-item"><div class="outcome-icon">📋</div><div class="outcome-text">Delivered structured workflow concept for payment request processing</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js">
+</script><script>
+function goTo(target) {
+  document.getElementById('view-index').style.display = 'block';
+  document.getElementById('view-case').style.display = 'none';
+  if (target === 'top') {
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  } else {
+    setTimeout(function() {
+      var el = document.getElementById(target);
+      if (el) el.scrollIntoView({ behavior: 'smooth' });
+    }, 50);
+  }
+}
+
+function showIndex() {
+  document.getElementById('view-index').style.display = 'block';
+  document.getElementById('view-case').style.display = 'none';
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function showCase(num) {
+  document.getElementById('view-index').style.display = 'none';
+  document.getElementById('view-case').style.display = 'block';
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+  var cases = document.querySelectorAll('.case-detail');
+  cases.forEach(function(c) { c.style.display = 'none'; });
+  var target = document.getElementById('case-' + num);
+  if (target) target.style.display = 'block';
+}
+</script>
+</body>
+</html>
